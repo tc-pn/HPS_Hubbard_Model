@@ -27,11 +27,11 @@ The goal of this repo is to have some fun with numerical methods and approximati
 ### Physical model
 
 The Fermi-Hubbard model consists in $M$ states of energy $E$, with $N$ fermions hopping from one state to one of its neighbours with probability $J$.
-The fermions apply a coulombian force $U$ to each other. As of now, I suppose the range of this coulombian force to be $0$, i.e., only fermions on the same state rare affected by each other through this force.
+The fermions apply a coulombian force $U$ to each other. As of now, I suppose the range of this coulombian force to be $0$, i.e., only fermions on the same state are affected by each other through this force. he Pauli exclusion principle imposes that only particles of opposite spins can be on the same site $i$.
 
 Denoting the creation and annihilation operators for a fermion of spin $\sigma$ at state $i$ as $c_{i,\sigma}^\dagger$ and $c_{i,\sigma}$ respectively, the corresponding Hamiltonian of the system is then is:
 
-$$\hat H = J \sum_{\langle i,j \rangle, \, \sigma \in \{\uparrow, \downarrow\}} \left( c_{i,\sigma}^\dagger c_{j,\sigma} + c_{j,\sigma}^\dagger c_{i,\sigma} \right) + U \sum_{i=1}^{M} c_{i,\uparrow}^\dagger c_{i,\uparrow} c_{i,\downarrow}^\dagger c_{i,\downarrow}$$
+$$\hat H = J \sum_{\langle i,j \rangle, \, \sigma \in \{\uparrow, \downarrow\}} \left( \hat c_{i,\sigma}^\dagger \hat c_{j,\sigma} + \hat c_{j,\sigma}^\dagger \hat c_{i,\sigma} \right) + U \sum_{i=1}^{M} \hat c_{i,\uparrow}^\dagger \hat c_{i,\uparrow} \hat c_{i,\downarrow}^\dagger \hat c_{i,\downarrow}$$
 
 This model has been used as an approximation to decribe the physics of Hubbard insulators.
 
@@ -39,7 +39,7 @@ This model has been used as an approximation to decribe the physics of Hubbard i
 
 #### Exact solution
 
-The exact solution is supposedly straightforward: if it is numerically tractable then one can brute force the EOMs derived from the Schrodinger equation. This is the so-called coupled cluster method. S
+The exact solution is supposedly straightforward: if it is numerically tractable then one can brute force the EOMs derived from the Schrodinger equation. This is the so-called coupled cluster method.
 
 #### Mean Field
 
@@ -51,11 +51,9 @@ $$
 i \hbar \frac{\partial}{\partial t} \rho(t) = \left[h \left[ \rho(t) \right], \rho(t) \right]
 $$
 
-The MF Hamiltonian is non-linear and it leads to self-consistent equations. It holds many interesting properties such as, e.g., restricting the dynamics of the system to Slater determinants spaces.
+The MF Hamiltonian is non-linear and it leads to self-consistent equations. It holds many interesting properties such as, e.g., restricting the dynamics of the system to Slater determinants spaces. The MF approximation is expected to work better for big systems.
 
-This method is okay for relatively small times and little coupling between fermions (i.e., $U \ll J$), but quickly breaks apart when dynamical correlations (dissipative effetcs, superfluidity and so on) build up. This means that the mean-field approximation can work well on some qualitative properties or to find peaks of energy distributions in, e.g., RPA spectrum. However, it usually cannot yield accurate distribution widths of such spectra, meaning that one cannot derive precisely a characteristic decay time for a given state or collection of states.
-
-The MF approximation is expected to work better for big systems.
+This method is usually okay for relatively small times and little coupling between fermions (i.e., $U \ll J$), but quickly breaks apart when dynamical correlations (dissipative effetcs, superfluidity and so on) build up. This means that the mean-field approximation can work well on some qualitative properties or to find peaks of energy distributions in, e.g., RPA spectrum. However, it usually cannot yield accurate distribution widths of such spectra, meaning that one cannot derive precisely a characteristic decay time for a given state or collection of states.
 
 I should put some references somewhere.
 
@@ -79,7 +77,6 @@ $$
 Taking the average, this leads to a hierarchy of EOMs involving the average one-body density matrix and the moments of the initial conditions distribution, acting as a corrceting hierarchy of equations. Denoting $M_{1 \dots k}$ the $k^{\rm th}$ moment, the hierarchy reads:
 
 flemme d'écrire un peu pour le moment
-
 
 #### HPS method
 

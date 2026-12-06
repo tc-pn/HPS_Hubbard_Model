@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from hps-hubbard-model!")
+from . import physical_model, state
