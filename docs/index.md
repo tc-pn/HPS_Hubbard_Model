@@ -22,16 +22,18 @@ uv sync
 
 ## Overview
 
-The goal of this repo is to have some fun with numerical methods and approximations around the (for now) 1D Fermi-Hubbard model.
+The goal of this repo is to have some fun with numerical methods and approximations around the (for now) 1D Fermi-Hubbard model with hard limit conditions on the lattice.
 
 ### Physical model
 
 The Fermi-Hubbard model consists in $M$ states of energy $E$, with $N$ fermions hopping from one state to one of its neighbours with probability $J$.
-The fermions apply a coulombian force $U$ to each other. As of now, I suppose the range of this coulombian force to be $0$, i.e., only fermions on the same state are affected by each other through this force. he Pauli exclusion principle imposes that only particles of opposite spins can be on the same site $i$.
+The fermions apply a coulombian force $U$ to each other. As of now, I suppose the range of this coulombian force to be $0$, i.e., only fermions on the same state are affected by each other through this force. The Pauli exclusion principle imposes that only particles of opposite spins can be on the same site $i$.
 
-Denoting the creation and annihilation operators for a fermion of spin $\sigma$ at state $i$ as $c_{i,\sigma}^\dagger$ and $c_{i,\sigma}$ respectively, the corresponding Hamiltonian of the system is then is:
+Denoting the creation and annihilation operators for a fermion of spin $\sigma$ at state $i$ as $\hat c_{i,\sigma}^\dagger$ and $\hat c_{i,\sigma}$ respectively, the corresponding Hamiltonian of the system is then is:
 
-$$\hat H = J \sum_{\langle i,j \rangle, \, \sigma \in \{\uparrow, \downarrow\}} \left( \hat c_{i,\sigma}^\dagger \hat c_{j,\sigma} + \hat c_{j,\sigma}^\dagger \hat c_{i,\sigma} \right) + U \sum_{i=1}^{M} \hat c_{i,\uparrow}^\dagger \hat c_{i,\uparrow} \hat c_{i,\downarrow}^\dagger \hat c_{i,\downarrow}$$
+$$\hat H = - J \sum_{\langle i,j \rangle, \, \sigma \in \{\uparrow, \downarrow\}} \left( \hat c_{i,\sigma}^\dagger \hat c_{j,\sigma} + \hat c_{j,\sigma}^\dagger \hat c_{i,\sigma} \right) + U \sum_{i=1}^{M} \hat c_{i,\uparrow}^\dagger \hat c_{i,\downarrow}^\dagger \hat c_{i,\uparrow}  \hat c_{i,\downarrow},$$
+
+where $\left\langle i,j \right\rangle$ designate neighboring sites : $j = i \pm 1$.
 
 This model has been used as an approximation to decribe the physics of Hubbard insulators.
 
