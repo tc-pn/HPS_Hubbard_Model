@@ -41,6 +41,15 @@ This model has been used as an approximation to decribe the physics of Hubbard i
 
 The exact solution is supposedly straightforward: if it is numerically tractable then one can brute force the EOMs derived from the Schrodinger equation. This is the so-called coupled cluster method.
 
+For simplicity's sake i will show only EOMs related to the spin symmetric case at initial time.
+ Denoting $\rho^{\sigma \sigma'}$, $(\sigma, \sigma') \in \left\{ +, -\right\}^2$, we have the following relationships at all times thanks to the symmetries of the system:
+
+$$\rho^{++} = \rho^{--}$$
+
+$$\rho^{+-} = \rho^{-+} = 0$$
+
+From here I will only write EOMs on $\rho^{++}$ and denote it by $\rho$ as a notation abuse.
+
 #### Mean Field
 
 A common approximation scheme in many-body problems consists in replacing the exact Hamiltonian dynamics by the motion of particles interacting with the average of the particle-particle interactions : this is the mean-field (MF) approximation.
@@ -55,10 +64,11 @@ The MF Hamiltonian is non-linear and it leads to self-consistent equations. It h
 
 This method is usually okay for relatively small times and little coupling between fermions (i.e., $U \ll J$), but quickly breaks apart when dynamical correlations (dissipative effetcs, superfluidity and so on) build up. This means that the mean-field approximation can work well on some qualitative properties or to find peaks of energy distributions in, e.g., RPA spectrum. However, it usually cannot yield accurate distribution widths of such spectra, meaning that one cannot derive precisely a characteristic decay time for a given state or collection of states.
 
-I should put some references somewhere.
+Aassuming spin symmetry at initial time, the MF EOMs read at all times:
 
-In the case of the 1D Fermi-Hubbard model, the EOMs read:
-
+$$
+i \hbar \frac{\partial}{\partial t}\rho_{ij} = -J \left(\rho_{i+1j} (1-\delta_{iN_s}) + \rho_{i-1j} (1-\delta_{i1}) - \rho_{ij+1} (1-\delta_{jN_s}) - \rho_{ij-1} (1-\delta_{j1}) \right) + U \rho_{ij} \left(\rho_{ii} - \rho_{jj}\right).
+$$
 
 #### SMF method
 
@@ -68,19 +78,54 @@ Many methods were devised to catch some of the dynamical correlations in Fermi s
 
 Denoting $\rho_0 = \rho\left(t_0 \right)$ the one-body density matrix at initial time, it consists in initializing $N$ trajectries with random initial conditions $\rho^{(n)}(t_0) = \rho_0 + \delta^{(n)} \rho_0$ following a random distribution with moments equals (if possible) to the quantum moments of the initial state, and transport them using the MF appproximation. The trajectories are then averaged to get the true trajectory.
 
-The EOMs for a given trajectory is then:
+Assuming that the initial state is a Slater determinant at zero or finite temperature, the one-body density is diagonal with eigenvalues $n_i\left(t_0\right)$. They represent the average number of particles occupying state $i$ and are called occupation numbers. The first two moments of the ensemble distribution of one-body density matrices at initial time are then written:
 
 $$
-i \hbar \frac{\partial}{\partial t} \rho^{(n)}(t) = \left[h \left[ \rho^{(n)}(t) \right], \rho^{(n)}(t) \right]
+\overline{\rho^{(n)}_{\alpha \beta}} = \delta_{\alpha \beta} n_\alpha,
 $$
 
-Taking the average, this leads to a hierarchy of EOMs involving the average one-body density matrix and the moments of the initial conditions distribution, acting as a corrceting hierarchy of equations. Denoting $M_{1 \dots k}$ the $k^{\rm th}$ moment, the hierarchy reads:
+$$
+\overline{ \delta  \rho^{(n)}_{\alpha \beta} \rho^{(n)}_{\gamma \delta} } =
+\frac{1}{2}
+\delta_{\alpha \delta}\delta_{\beta \gamma}\left[ n_\alpha (1-n_\beta) + n_\beta (1 - n_\alpha)\right],
+$$
 
-flemme d'écrire un peu pour le moment
+with $\delta_{\alpha \beta}$ the Kronecker delta symbol.
+
+The EOMs for a given trajectory is given by:
+
+$$
+i \hbar \frac{\partial}{\partial t} \rho^{(n)}(t) = \left[h \left[ \rho^{(n)}(t) \right], \rho^{(n)}(t) \right].
+$$
+
+In the spin symmetric case, the EOMs read:
+
+$$
+i \hbar \dot{\rho}^{(n)}_{ij} = -J \left(\rho_{i+1j}^{(n)} (1-\delta_{iN_s}) + \rho_{i-1j}^{(n)} (1-\delta_{i1}) - \rho_{ij+1}^{(n)} (1-\delta_{jN_s}) - \rho_{ij-1}^{(n)} (1-\delta_{j1}) \right) + U \rho_{ij}^{(n)} \left(\rho_{ii}^{(n)} - \rho_{jj}^{(n)}\right),
+$$
+
+Taking the average, this leads to a hierarchy of EOMs involving the average one-body density matrix and the moments of the initial conditions distribution, acting as a correcting hierarchy of equations. Denoting $M_{1 \dots k}$ the $k^{\rm th}$ moment, and $t_i$, $\tilde v_{ij}$ the kinetic energy acting on the $i^{th}$ particle and the two-body potential acting on particles $i$ and $j$, the hierarchy reads:
+
+$$
+i \hbar \dot \rho_1  =  \left[ t_1 , \rho_1 \right] +  { \rm Tr}_2  \left[  \tilde v_{12}, M_{12} \right],
+$$
+
+$$
+i\hbar \frac{\rm d}{{\rm d}t} M_{12}(t) = \left[ t_{1} + t_{2} , M_{12} \right] + {\rm Tr}_3 \left[ (\tilde v_{13} + \tilde v_{23}) ,  M_{123}  \right].
+$$
+
+and so on.
 
 #### HPS method
 
+I'll write on that later.
+
 ### Numerical approaches
+
+#### Solver(s)
+
+I think i will begin by using the usual scipy integrators and i'll see from there.
+For numerical implementations i will fix $\hbar = 1$.
 
 #### Parallelization
 
