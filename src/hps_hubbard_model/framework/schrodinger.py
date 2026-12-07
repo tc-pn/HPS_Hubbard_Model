@@ -1,7 +1,6 @@
 import numpy as np
 
 from hps_hubbard_model.physical_params import Parameters
-from hps_hubbard_model.state import State
 
 
 def calculate_hamiltonian_matrix(params: Parameters) -> np.ndarray:
