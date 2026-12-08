@@ -2,8 +2,8 @@ from typing import Protocol
 
 import numpy as np
 
-from hps_hubbard_model.physical_params import Parameters
-from hps_hubbard_model.state import State, Trajectory
+from hubbard.physical_params import Parameters
+from hubbard.state import State, Trajectory
 
 
 class Stepper(Protocol):
@@ -54,7 +54,9 @@ def integrate(
     # Initialize the trajectory
     trajectory = Trajectory(
         times=np.zeros(num_steps + 1),
-        states=np.zeros((num_steps + 1, *initial_state.rho_up.shape)),
+        states=np.zeros(
+            (num_steps + 1, *initial_state.rho_up.shape)
+        ),  # que faire de ce truc ?
     )
     trajectory.update_trajectory(0, initial_state, 0.0)
 

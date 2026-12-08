@@ -1,5 +1,5 @@
 [project]
-name = "hps-hubbard-model"
+name = "hubbard"
 version = "0.1.0"
 description = "A Python package for simulating the Hubbard model using the HPS framework seen here : https://doi.org/10.1140/epja/s10050-020-00119-7."
 readme = "README.md"
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-hps-hubbard-model = "hps_hubbard_model:main"
+hubbard = "hubbard.main_schrodinger:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
@@ -28,3 +28,4 @@ dev = [
     "ruff>=0.17.6",
     "zensical>=0.1.5",
 ]
+

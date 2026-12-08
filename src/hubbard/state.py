@@ -1,11 +1,13 @@
 import warnings
 from dataclasses import dataclass
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
 import numpy as np
 
-from hps_hubbard_model.physical_params import Parameters
-from hps_hubbard_model.validators import (
+if TYPE_CHECKING:
+    from hubbard.physical_params import Parameters
+    
+from hubbard.validators import (
     validate_state_mean_field,
     validate_state_schrodinger,
 )

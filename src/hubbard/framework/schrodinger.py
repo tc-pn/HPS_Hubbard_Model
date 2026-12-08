@@ -1,6 +1,6 @@
 import numpy as np
 
-from hps_hubbard_model.physical_params import Parameters
+from hubbard.physical_params import Parameters
 
 
 def calculate_hamiltonian_matrix(params: Parameters) -> np.ndarray:
@@ -21,8 +21,8 @@ def calculate_kinetic_energy_matrix(params: Parameters) -> np.ndarray:
     Args:
         params (Parameters): The parameters of the system.
     """
-    kin_matrix = np.diag(np.ones(params.M - 2) * params.J, k=1) + np.diag(
-        np.ones(params.M - 2) * params.J, k=-1
+    kin_matrix = np.diag(np.ones(params.M - 1) * params.J, k=1) + np.diag(
+        np.ones(params.M - 1) * params.J, k=-1
     )
     return kin_matrix
 

@@ -52,6 +52,12 @@ $$\rho^{+-} = \rho^{-+} = 0$$
 
 From here I will only write EOMs on $\rho^{++}$ and denote it by $\rho$ as a notation abuse.
 
+Denoting by $\left| \Psi (t) \right\rangle = \sum_i a_i(t) \left| \Phi \right\rangle$ the full quantum many-body state at time $t$ decomposed on the Slater determinants $\left| \Phi \right\rangle$, the EOMs on the coupled clusters channels can be expressed as:
+
+$$
+i \hbar \frac{\partial}{\partial t} \left| \Psi (t) \right\rangle = \hat H \left| \Psi (t) \right\rangle
+$$
+
 #### Mean Field
 
 A common approximation scheme in many-body problems consists in replacing the exact Hamiltonian dynamics by the motion of particles interacting with the average of the particle-particle interactions : this is the mean-field (MF) approximation.
@@ -128,6 +134,35 @@ I'll write on that later.
 
 I think i will begin by using the usual scipy integrators and i'll see from there.
 For numerical implementations i will fix $\hbar = 1$.
+
+##### Exact approach and Crank-Nicholson scheme
+
+Solving the exact many-body Schrodinger equation on $\left| \Psi(t) \right\rangle$ is equivalent to solve a of equations on the array of ${a_i(t)}_i$. It then reads:
+
+$$
+i \frac{\partial}{\partial t} \left( \right) = \hat H \left( \right)
+$$
+
+A numerical scheme solving this equation must conserve both time-reversal symmetry and conservation of probabilities. A possible explicit scheme respecting these properties is the Crank-Nicholson schema:
+
+$$
+i \frac{\partial}{\partial t}
+\begin{pmatrix}
+a_1(t) \\
+\vdots \\
+a_{N_{\cal H}}(t)
+\end{pmatrix}
+=
+\frac{1 - i {\rm d}t \hat H}{1 + i {\rm d}t \hat H}
+\begin{pmatrix}
+a_1(t) \\
+\vdots \\
+a_{N_{\cal H}}(t)
+\end{pmatrix}
+$$
+with $N_{\cal H}$ the dimension of the Hilbert space $\cal H$ describing the system.
+
+##### Split Operator method
 
 #### Parallelization
 
