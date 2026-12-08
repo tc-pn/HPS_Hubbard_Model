@@ -22,4 +22,5 @@ def main() -> Trajectory:
 
     hamiltonian = calculate_hamiltonian_matrix(params)
     trajectory = integrate(state, params, hamiltonian, dt, num_steps, CrankNicholson())
+    print(trajectory)
     return trajectory

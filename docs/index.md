@@ -39,12 +39,19 @@ This model has been used as an approximation to decribe the physics of Hubbard i
 
 ### Approaches
 
-#### Exact solution
+#### 'Exact' solution
 
 The exact solution is supposedly straightforward: if it is numerically tractable then one can brute force the EOMs derived from the Schrodinger equation. This is the so-called coupled cluster method.
 
+This 'brute force' approach is very computationaly expensive, the dimension of problem associated Hilbert space $\cal H$ is of order:
+
+$$
+{\rm dim} \left( \cal H \right) \approx \binom{M}{N_\uparrow} \binom{M}{N_\downarrow},
+$$
+with $N_\uparrow$, $N_\downarrow$ the number of spin up particle and spin down particle respectively, whose addition is equal to total particle number $N$ : $N = N_\uparrow + N_\downarrow$.
+
 For simplicity's sake i will show only EOMs related to the spin symmetric case at initial time.
- Denoting $\rho^{\sigma \sigma'}$, $(\sigma, \sigma') \in \left\{ +, -\right\}^2$, we have the following relationships at all times thanks to the symmetries of the system:
+Denoting $\rho^{\sigma \sigma'}$, $(\sigma, \sigma') \in \left\{ +, -\right\}^2$, we have the following relationships at all times thanks to the symmetries of the system:
 
 $$\rho^{++} = \rho^{--}$$
 
@@ -137,7 +144,7 @@ For numerical implementations i will fix $\hbar = 1$.
 
 ##### Exact approach and Crank-Nicholson scheme
 
-Solving the exact many-body Schrodinger equation on $\left| \Psi(t) \right\rangle$ is equivalent to solve a of equations on the array of ${a_i(t)}_i$. It then reads:
+Solving the exact many-body Schrodinger equation on $\left| \Psi(t) \right\rangle$ is equivalent to solve a of equations on the array of $\left\{a_i(t)\right\}_i$. It then reads:
 
 $$
 i \frac{\partial}{\partial t} \left( \right) = \hat H \left( \right)

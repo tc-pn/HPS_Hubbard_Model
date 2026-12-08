@@ -1,10 +1,11 @@
 import numpy as np
+from numpy.typing import NDArray
 
 from hubbard.state import SchrodingerState
 
 
 class CrankNicholson:
-    def __call__(self, state: SchrodingerState, hamiltonian: np.ndarray, dt: float) -> SchrodingerState:
+    def __call__(self, state: SchrodingerState, hamiltonian: NDArray[np.complex128], dt: float) -> SchrodingerState:
         """Perform a single Crank-Nicholson time step.
 
         Args:

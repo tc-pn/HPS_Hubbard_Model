@@ -10,7 +10,7 @@ class Stepper(Protocol):
     """Protocol for a stepper that performs a single time step in the simulation."""
 
     def __call__(
-        self, state: State, params: Parameters, hamiltonian: np.ndarray, dt: float
+        self, state: State, hamiltonian: np.ndarray, dt: float
     ) -> State:
         """Perform a single time step in the simulation."""
         ...
@@ -26,7 +26,7 @@ def make_one_step(
     """Perform a single time step in the simulation."""
 
     # Perform a single step using the provided method
-    state = method(state, params, hamiltonian, dt)
+    state = method(state, hamiltonian, dt)
     return state
 
 
@@ -55,15 +55,15 @@ def integrate(
     trajectory = Trajectory(
         times=np.zeros(num_steps + 1),
         states=np.zeros(
-            (num_steps + 1, *initial_state.rho_up.shape)
+            (num_steps + 1, *initial_state.psi.shape)
         ),  # que faire de ce truc ?
     )
-    trajectory.update_trajectory(0, initial_state, 0.0)
+    trajectory.update_trajectory(time_index=0, state=initial_state, t=0.0)
 
     # Time integration
     state = initial_state
     for step in range(1, num_steps + 1):
         state = make_one_step(state, params, hamiltonian, dt, method)
-        trajectory.update_trajectory(step, state, step * dt)
+        trajectory.update_trajectory(time_index=step, state=state, t=step * dt)
 
     return trajectory

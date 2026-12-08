@@ -3,10 +3,11 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
 import numpy as np
+from numpy.typing import NDArray
 
 if TYPE_CHECKING:
     from hubbard.physical_params import Parameters
-    
+
 from hubbard.validators import (
     validate_state_mean_field,
     validate_state_schrodinger,
@@ -29,7 +30,10 @@ class State(Protocol):
 class SchrodingerState:
     """State of the system represented by a wavefunction in the Schrodinger picture."""
 
-    psi: np.ndarray
+    psi: NDArray[np.complex128]
+
+    def __repr__(self) -> str:
+        return f"SchrodingerState(psi={self.psi})"
 
     @classmethod
     def initialize_state(cls, params: Parameters, psi: np.ndarray) -> SchrodingerState:
@@ -66,8 +70,11 @@ class MeanFieldState:
     """State of the system represented by density matrices for spin up and spin down particles in the Mean-Field approximtion.
     In that case the system is represented by Slater determinants."""
 
-    rho_up: np.ndarray
-    rho_down: np.ndarray
+    rho_up: NDArray[np.complex128]
+    rho_down: NDArray[np.complex128]
+
+    def __repr__(self) -> str:
+        return f"MeanFieldState(rho_up={self.rho_up}, rho_down={self.rho_down})"
 
     @classmethod
     def initialize_state(
@@ -106,8 +113,8 @@ class MeanFieldState:
 class Trajectory:
     """Trajectory is followed by pre-allocated numpy arrays."""
 
-    times: np.ndarray
-    states: np.ndarray
+    times: NDArray[np.complex128]
+    states: list[NDArray[np.complex128]]
 
     def update_trajectory(self, time_index: int, state: State, t: float) -> None:
         """Update the trajectory with the current state at a given time index.
@@ -117,5 +124,5 @@ class Trajectory:
             state (State): The current state of the system.
             t (float): The current time.
         """
-        self.states[time_index] = state
+        self.states[time_index] = state.psi
         self.times[time_index] = t
