@@ -6,6 +6,7 @@ from hubbard.basis.fock_basis import FockBasis
 from hubbard.framework.schrodinger import calculate_hamiltonian_matrix
 from hubbard.integrator import integrate
 from hubbard.method.crank_nicholson import CrankNicholson
+from hubbard.observables.occupation_numbers import calculate_occupation_number
 from hubbard.physical_params import Parameters
 from hubbard.state.state import SchrodingerState
 
@@ -15,7 +16,7 @@ if TYPE_CHECKING:
 
 def main() -> Trajectory:
     # Example usage of the integrate function
-    params = Parameters(M=5, Nup=2, Ndown=2, J=1, U=1e-2)
+    params = Parameters(M=8, Nup=4, Ndown=4, J=1, U=0.1)
     fock_basis = FockBasis.from_parameters(params=params)
 
     init_state = np.array(
@@ -26,7 +27,7 @@ def main() -> Trajectory:
     hamiltonian = calculate_hamiltonian_matrix(basis=fock_basis, params=params)
 
     dt = 0.01
-    num_steps = 100
+    num_steps = 1000
 
     trajectory = integrate(
         initial_state=state,
@@ -36,5 +37,9 @@ def main() -> Trajectory:
         num_steps=num_steps,
         method=CrankNicholson(hamiltonian=hamiltonian, dt=dt),
     )
-    print(trajectory)
+
+    for i, state in enumerate(trajectory.states):
+        if i%100 == 0:
+            occupation_numbers_up, occupation_numbers_down = calculate_occupation_number(state, params, fock_basis)
+            print(f"up: {occupation_numbers_up}, \n down: {occupation_numbers_down}")
     return trajectory
