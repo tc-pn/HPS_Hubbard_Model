@@ -6,6 +6,8 @@ import numpy as np
 from numpy.typing import NDArray
 
 if TYPE_CHECKING:
+    from typing import Any
+
     from hubbard.physical_params import Parameters
 
 from hubbard.validation.state import (
@@ -18,11 +20,13 @@ from hubbard.validation.state import (
 class State(Protocol):
     """State of the system represented by density matrices for spin up and spin down particles."""
 
+    state: Any
+
     def __repr__(self) -> str:
         return super().__repr__()
 
     @classmethod
-    def initialize_state(cls, params: Parameters):
+    def initialize_state(cls, params: Parameters, init_state: Any):
         pass
 
     def update_state(self, new_state: State) -> None:
@@ -33,41 +37,40 @@ class State(Protocol):
 class SchrodingerState:
     """State of the system represented by a wavefunction in the Schrodinger picture."""
 
-    psi: NDArray[np.complex128]
+    state: NDArray[np.complex128]
 
     def __repr__(self) -> str:
-        return f"SchrodingerState(psi={self.psi})"
+        return f"SchrodingerState(psi={self.state})"
 
     @classmethod
     def initialize_state(
-        cls, params: Parameters, psi: list[tuple[int, ...]]
+        cls, params: Parameters, state: NDArray[np.complex128]
     ) -> SchrodingerState:
         """Initialize the state of the system with a wavefunction.
 
         Args:
             params (Parameters): The parameters of the system.
-            psi (np.ndarray): The wavefunction.
+            state (np.ndarray): The wavefunction.
         """
         # Initialize the wavefunction as a normalized random complex vector
-        psi = psi.astype(np.complex128)
 
-        if not np.isclose(np.linalg.norm(psi), 1):
-            psi /= np.linalg.norm(psi)
+        if not np.isclose(np.linalg.norm(state), 1):
+            state /= np.linalg.norm(state)
 
-        init_state = SchrodingerState(psi=psi)
+        init_state = SchrodingerState(state=state)
 
         with warnings.catch_warnings():
             warnings.simplefilter("error", RuntimeWarning)
             validate_state_schrodinger(init_state, params)
         return init_state
 
-    def update_state(self, new_psi: NDArray[np.complex128]) -> None:
+    def update_state(self, new_state: NDArray[np.complex128]) -> None:
         """Update the state of the system with a new state.
 
         Args:
-            new_psi (np.ndarray): The new wavefunction to update to.
+            new_state (np.ndarray): The new wavefunction to update to.
         """
-        self.psi = new_psi
+        self.state = new_state
 
 
 @dataclass
