@@ -2,6 +2,7 @@ import warnings
 from typing import TYPE_CHECKING
 
 import numpy as np
+from scipy.special import binom
 
 if TYPE_CHECKING:
     from hubbard.physical_params import Parameters
@@ -43,11 +44,12 @@ def validate_state_schrodinger(state: SchrodingerState, params: Parameters) -> N
     """
 
     # shape check
-    if state.psi.shape != (params.M,):
-        warnings.warn(f"psi must be a vector of size {params.M}.")
+    hilbert_dim = binom(params.M, params.Nup) * binom(params.M, params.Ndown)
+    if state.state.shape != hilbert_dim:
+        warnings.warn(f"psi is not of size {hilbert_dim}")
 
     # normalization check
-    if not np.isclose(np.linalg.norm(state.psi), 1):
+    if not np.isclose(np.linalg.norm(state.state), 1):
         warnings.warn("psi must be normalized.")
 
 

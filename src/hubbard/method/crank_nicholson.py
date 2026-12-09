@@ -3,11 +3,10 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from numpy.typing import NDArray
     from scipy.sparse import csr_array
 
 from scipy.sparse import eye_array
-from scipy.sparse.linalg import factorized, spsolve
+from scipy.sparse.linalg import factorized
 
 from hubbard.state.state import SchrodingerState
 
@@ -17,7 +16,7 @@ class CrankNicholson:
 
         dimension = hamiltonian.shape
 
-        identity = eye_array(dimension, format="csr", dtype=np.complex128)
+        identity = eye_array(*dimension, format="csr", dtype=np.complex128)
         self.A = identity + 0.5j * dt * hamiltonian
         self.B = identity - 0.5j * dt * hamiltonian
 

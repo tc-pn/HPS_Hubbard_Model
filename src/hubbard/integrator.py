@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
     from scipy.sparse import csr_array
@@ -15,24 +15,23 @@ from hubbard.validation.state import validate_state_schrodinger
 class Stepper(Protocol):
     """Protocol for a stepper that performs a single time step in the simulation."""
 
-    def __call__(
-        self, state: State, hamiltonian: csr_array[np.complex128], dt: float
-    ) -> State:
+    def __init__(self, hamiltonian: Any, dt: float) -> None:
+        super().__init__()
+
+    def __call__(self, state: State) -> State:
         """Perform a single time step in the simulation."""
         ...
 
 
 def make_one_step(
     state: State,
-    hamiltonian: csr_array[np.complex128],
-    dt: float,
     params: Parameters,
     method: Stepper,
 ) -> State:
     """Perform a single time step in the simulation."""
 
     # Perform a single step using the provided method
-    state = method(state, hamiltonian, dt)
+    state = method(state=state)
     validate_state_schrodinger(state=state, params=params)
     return state
 
@@ -63,9 +62,7 @@ def integrate(
 
     # Time integration
     for step in range(1, num_steps + 1):
-        state = make_one_step(
-            state=state, hamiltonian=hamiltonian, dt=dt, method=method, params=params
-        )
-        trajectory.update_trajectory(time_index=step, state=state, t=step * dt)
+        state = make_one_step(state=state, method=method, params=params)
+        trajectory.update_trajectory(state=state, t=step * dt)
 
     return trajectory
