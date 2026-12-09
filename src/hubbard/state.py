@@ -18,6 +18,9 @@ from hubbard.validation.state import (
 class State(Protocol):
     """State of the system represented by density matrices for spin up and spin down particles."""
 
+    def __repr__(self) -> str:
+        return super().__repr__()
+
     @classmethod
     def initialize_state(cls, params: Parameters):
         pass

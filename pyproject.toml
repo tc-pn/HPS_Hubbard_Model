@@ -3,9 +3,7 @@ name = "hubbard"
 version = "0.1.0"
 description = "A Python package for simulating the Hubbard model using the HPS framework seen here : https://doi.org/10.1140/epja/s10050-020-00119-7."
 readme = "README.md"
-authors = [
-    { name = "tc-pn", email = "thomas.czuba1@gmail.com" }
-]
+authors = [{ name = "tc-pn", email = "thomas.czuba1@gmail.com" }]
 requires-python = ">=3.14"
 dependencies = [
     "matplotlib>=3.11.2",
@@ -24,8 +22,8 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "hypothesis>=6.170.29",
+    "ipython>=9.19.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
     "zensical>=0.1.5",
 ]
-

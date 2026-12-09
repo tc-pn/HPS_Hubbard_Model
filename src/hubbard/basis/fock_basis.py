@@ -57,3 +57,5 @@ class FockBasis:
     def occupation_number(self, configuration: int, site: int) -> int:
         return (configuration >> site) & 1
 
+    def get_index(self, up: int, down: int) -> int:
+        return self.index[(up, down)]

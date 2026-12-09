@@ -12,15 +12,15 @@ def main() -> Trajectory:
     fock_basis = FockBasis.from_parameters(params=params)
 
     # initial state
-    psi = list(fock_basis.get_configuration(index=0))
+    #psi = list(fock_basis.get_configuration(index=0))
 
-    state = SchrodingerState.initialize_state(params=params, psi=psi)
-    hamiltonian = calculate_hamiltonian_matrix(basis=basis, params=params)
+    #state = SchrodingerState.initialize_state(params=params, psi=psi)
+    #hamiltonian = calculate_hamiltonian_matrix(basis=basis, params=params)
 
-    dt = 0.01
-    num_steps = 100
+    #dt = 0.01
+    #num_steps = 100
 
-    hamiltonian = calculate_hamiltonian_matrix(params)
-    trajectory = integrate(state, params, hamiltonian, dt, num_steps, CrankNicholson())
-    print(trajectory)
-    return trajectory
+    #hamiltonian = calculate_hamiltonian_matrix(params)
+    #trajectory = integrate(state, params, hamiltonian, dt, num_steps, CrankNicholson())
+    #print(trajectory)
+    return fock_basis
