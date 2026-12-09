@@ -86,10 +86,7 @@ class MeanFieldState:
 
     @classmethod
     def initialize_state(
-        cls,
-        params: Parameters,
-        occupation_numbers_up: np.ndarray,
-        occupation_numbers_down: np.ndarray,
+        cls, params: Parameters, state: tuple[np.ndarray, np.ndarray]
     ) -> MeanFieldState:
         """Initialize the state of the system with density matrices for spin up and spin down particles.
 
@@ -98,9 +95,13 @@ class MeanFieldState:
             occupation_numbers_up (np.ndarray): The occupation numbers for spin up particles.
             occupation_numbers_down (np.ndarray): The occupation numbers for spin down particles."""
 
-        if occupation_numbers_up.shape != (
-            params.M,
-        ) or occupation_numbers_down.shape != (params.M,):
+        occupation_numbers_up = next(iter(state))
+        occupation_numbers_down = state[-1]
+
+        cond_up = occupation_numbers_up.shape != (params.M,)
+        cond_down = occupation_numbers_down.shape != (params.M,)
+
+        if cond_up or cond_down:
             raise ValueError(
                 "Occupation numbers must be 1D arrays of length equal to the number of lattice sites."
             )
