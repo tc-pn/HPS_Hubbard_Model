@@ -1,45 +1,54 @@
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
+
+if TYPE_CHECKING:
+    from scipy.sparse import csr_array
+
+    from hubbard.physical_params import Parameters
 
 import numpy as np
-from numpy.typing import NDArray
-from hubbard.physical_params import Parameters
-from hubbard.state import State, Trajectory
+
+from hubbard.state.state import State
+from hubbard.trajectory.trajectory import Trajectory
+from hubbard.validation.state import validate_state_schrodinger
 
 
 class Stepper(Protocol):
     """Protocol for a stepper that performs a single time step in the simulation."""
 
-    def __call__(self, state: State, hamiltonian: np.ndarray, dt: float) -> State:
+    def __call__(
+        self, state: State, hamiltonian: csr_array[np.complex128], dt: float
+    ) -> State:
         """Perform a single time step in the simulation."""
         ...
 
 
 def make_one_step(
     state: State,
-    hamiltonian: np.ndarray,
+    hamiltonian: csr_array[np.complex128],
     dt: float,
+    params: Parameters,
     method: Stepper,
 ) -> State:
     """Perform a single time step in the simulation."""
 
     # Perform a single step using the provided method
     state = method(state, hamiltonian, dt)
+    validate_state_schrodinger(state=state, params=params)
     return state
 
 
 def integrate(
     initial_state: State,
-    params: Parameters,
-    hamiltonian: NDArray[np.complex128],
+    hamiltonian: csr_array[np.complex128],
     dt: float,
     num_steps: int,
+    params: Parameters,
     method: Stepper,
 ) -> Trajectory:
     """Integrate the system over time using the specified method.
 
     Args:
         initial_state (State): The initial state of the system.
-        params (Parameters): Parameters of the system.
         hamiltonian (np.ndarray): Hamiltonian matrix of the system.
         dt (float):  time step .
         num_steps (int):  number of steps to perform.
@@ -48,19 +57,15 @@ def integrate(
     Returns:
         Trajectory: The trajectory of the system over time.
     """
+    state = initial_state
     # Initialize the trajectory
-    trajectory = Trajectory(
-        times=np.zeros(num_steps + 1),
-        states=np.zeros(
-            (num_steps + 1, *initial_state.psi.shape), dtype=np.complex128
-        ),  # que faire de ce truc ?
-    )
-    trajectory.update_trajectory(time_index=0, state=initial_state, t=0.0)
+    trajectory = Trajectory.initialize_trajectory(state=state)
 
     # Time integration
-    state = initial_state
     for step in range(1, num_steps + 1):
-        state = make_one_step(state, hamiltonian, dt, method)
+        state = make_one_step(
+            state=state, hamiltonian=hamiltonian, dt=dt, method=method, params=params
+        )
         trajectory.update_trajectory(time_index=step, state=state, t=step * dt)
 
     return trajectory

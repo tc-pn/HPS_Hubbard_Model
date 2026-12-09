@@ -2,6 +2,9 @@ from dataclasses import dataclass, field
 from itertools import combinations
 from typing import TYPE_CHECKING
 
+import numpy as np
+from numpy.typing import NDArray
+
 from hubbard.validation.fock_basis import val_init_params
 
 if TYPE_CHECKING:
@@ -48,7 +51,7 @@ class FockBasis:
 
         return [(up, down) for up in up_basis for down in down_basis]
 
-    def get_configuration(self, index: int) -> tuple[int, ...]:
+    def get_configuration(self, index: int) -> tuple[int, int]:
         return self.configurations[index]
 
     def double_occupancy(self, up: int, down: int) -> int:
@@ -59,3 +62,10 @@ class FockBasis:
 
     def get_index(self, up: int, down: int) -> int:
         return self.index[(up, down)]
+
+
+def convert_configuration_to_array(
+    configuration: int, dimension: int
+) -> NDArray[np.integer]:
+    out = np.array([(configuration >> i) & 1 for i in range(dimension)])
+    return out

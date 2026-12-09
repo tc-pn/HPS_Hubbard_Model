@@ -1,5 +1,5 @@
 import warnings
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Protocol
 
 import numpy as np
@@ -88,12 +88,6 @@ class MeanFieldState:
     def initialize_state(
         cls, params: Parameters, state: tuple[np.ndarray, np.ndarray]
     ) -> MeanFieldState:
-        """Initialize the state of the system with density matrices for spin up and spin down particles.
-
-        Args:
-            params (Parameters): The parameters of the system.
-            occupation_numbers_up (np.ndarray): The occupation numbers for spin up particles.
-            occupation_numbers_down (np.ndarray): The occupation numbers for spin down particles."""
 
         occupation_numbers_up = next(iter(state))
         occupation_numbers_down = state[-1]
@@ -120,18 +114,15 @@ class MeanFieldState:
 
 @dataclass
 class Trajectory:
-    """Trajectory is followed by pre-allocated numpy arrays."""
-
-    times: NDArray[np.complex128]
-    states: list[NDArray[np.complex128]]
+    times: list[float] = field(default_factory=list)
+    states: list[np.ndarray] = field(default_factory=list)
 
     def update_trajectory(self, time_index: int, state: State, t: float) -> None:
-        """Update the trajectory with the current state at a given time index.
-
-        Args:
-            time_index (int): The index of the current time step.
-            state (State): The current state of the system.
-            t (float): The current time.
-        """
-        self.states[time_index] = state.psi
+        self.states[time_index] = state.state.copy()
         self.times[time_index] = t
+
+    @classmethod
+    def initialize_trajectory(cls, state: State) -> Trajectory:
+        times = [0.0]
+        states = [state.state.copy()]
+        return cls(times=times, states=states)

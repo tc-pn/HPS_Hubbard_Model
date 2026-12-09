@@ -5,7 +5,7 @@ import numpy as np
 
 if TYPE_CHECKING:
     from hubbard.physical_params import Parameters
-    from hubbard.state import MeanFieldState, SchrodingerState
+    from hubbard.state.state import MeanFieldState, SchrodingerState
 
 
 def validate_parameters(params: Parameters) -> None:
