@@ -1,7 +1,7 @@
 from typing import Protocol
 
 import numpy as np
-
+from numpy.typing import NDArray
 from hubbard.physical_params import Parameters
 from hubbard.state import State, Trajectory
 
@@ -9,16 +9,13 @@ from hubbard.state import State, Trajectory
 class Stepper(Protocol):
     """Protocol for a stepper that performs a single time step in the simulation."""
 
-    def __call__(
-        self, state: State, hamiltonian: np.ndarray, dt: float
-    ) -> State:
+    def __call__(self, state: State, hamiltonian: np.ndarray, dt: float) -> State:
         """Perform a single time step in the simulation."""
         ...
 
 
 def make_one_step(
     state: State,
-    params: Parameters,
     hamiltonian: np.ndarray,
     dt: float,
     method: Stepper,
@@ -33,7 +30,7 @@ def make_one_step(
 def integrate(
     initial_state: State,
     params: Parameters,
-    hamiltonian: np.ndarray,
+    hamiltonian: NDArray[np.complex128],
     dt: float,
     num_steps: int,
     method: Stepper,
@@ -55,7 +52,7 @@ def integrate(
     trajectory = Trajectory(
         times=np.zeros(num_steps + 1),
         states=np.zeros(
-            (num_steps + 1, *initial_state.psi.shape)
+            (num_steps + 1, *initial_state.psi.shape), dtype=np.complex128
         ),  # que faire de ce truc ?
     )
     trajectory.update_trajectory(time_index=0, state=initial_state, t=0.0)
@@ -63,7 +60,7 @@ def integrate(
     # Time integration
     state = initial_state
     for step in range(1, num_steps + 1):
-        state = make_one_step(state, params, hamiltonian, dt, method)
+        state = make_one_step(state, hamiltonian, dt, method)
         trajectory.update_trajectory(time_index=step, state=state, t=step * dt)
 
     return trajectory

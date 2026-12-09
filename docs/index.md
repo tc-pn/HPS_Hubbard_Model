@@ -39,31 +39,29 @@ This model has been used as an approximation to decribe the physics of Hubbard i
 
 ### Approaches
 
-#### 'Exact' solution
+#### Exact solution
 
 The exact solution is supposedly straightforward: if it is numerically tractable then one can brute force the EOMs derived from the Schrodinger equation. This is the so-called coupled cluster method.
 
-This 'brute force' approach is very computationaly expensive, the dimension of problem associated Hilbert space $\cal H$ is of order:
+This 'brute force' approach is very computationaly expensive, as the dimension of problem associated Hilbert space $\cal H$:
 
 $$
-{\rm dim} \left( \cal H \right) \approx \binom{M}{N_\uparrow} \binom{M}{N_\downarrow},
+{\rm dim} \left( \cal H \right) = \binom{M}{N_\uparrow} \binom{M}{N_\downarrow},
 $$
 with $N_\uparrow$, $N_\downarrow$ the number of spin up particle and spin down particle respectively, whose addition is equal to total particle number $N$ : $N = N_\uparrow + N_\downarrow$.
 
-For simplicity's sake i will show only EOMs related to the spin symmetric case at initial time.
-Denoting $\rho^{\sigma \sigma'}$, $(\sigma, \sigma') \in \left\{ +, -\right\}^2$, we have the following relationships at all times thanks to the symmetries of the system:
-
-$$\rho^{++} = \rho^{--}$$
-
-$$\rho^{+-} = \rho^{-+} = 0$$
-
-From here I will only write EOMs on $\rho^{++}$ and denote it by $\rho$ as a notation abuse.
-
-Denoting by $\left| \Psi (t) \right\rangle = \sum_i a_i(t) \left| \Phi \right\rangle$ the full quantum many-body state at time $t$ decomposed on the Slater determinants $\left| \Phi \right\rangle$, the EOMs on the coupled clusters channels can be expressed as:
+Denoting by $\left| \Psi (t) \right\rangle = \sum_i a_i(t) \left| \Phi_i \right\rangle$ the full quantum many-body state at time $t$ decomposed on the Slater determinants $\left| \Phi \right\rangle$, the EOMs on the coupled clusters channels can be expressed as:
 
 $$
 i \hbar \frac{\partial}{\partial t} \left| \Psi (t) \right\rangle = \hat H \left| \Psi (t) \right\rangle
 $$
+
+In this context, the states $\left| \Phi_i \right\rangle$ represent many-body Slater determinants states of the form:
+
+$$
+\left| \Phi_i \right\rangle = \left| \alpha_1 \alpha_2 \alpha_3 \dots \alpha_M \right\rangle_\uparrow \otimes \left| \beta_1 \beta_2 \beta_3 \dots \beta_M \right\rangle_\downarrow,
+$$
+with $\left\{ \alpha_{k}, \beta_k \right\} \in \{0, 1\}^2$ and condition $\sum_k \left( \alpha_k + \beta_k \right) = N_\uparrow + N_\downarrow = N$.
 
 #### Mean Field
 

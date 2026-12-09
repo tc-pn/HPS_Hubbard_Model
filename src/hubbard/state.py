@@ -8,7 +8,7 @@ from numpy.typing import NDArray
 if TYPE_CHECKING:
     from hubbard.physical_params import Parameters
 
-from hubbard.validators import (
+from hubbard.validation.state import (
     validate_state_mean_field,
     validate_state_schrodinger,
 )
@@ -36,7 +36,9 @@ class SchrodingerState:
         return f"SchrodingerState(psi={self.psi})"
 
     @classmethod
-    def initialize_state(cls, params: Parameters, psi: np.ndarray) -> SchrodingerState:
+    def initialize_state(
+        cls, params: Parameters, psi: list[tuple[int, ...]]
+    ) -> SchrodingerState:
         """Initialize the state of the system with a wavefunction.
 
         Args:
@@ -56,7 +58,7 @@ class SchrodingerState:
             validate_state_schrodinger(init_state, params)
         return init_state
 
-    def update_state(self, new_psi: np.ndarray) -> None:
+    def update_state(self, new_psi: NDArray[np.complex128]) -> None:
         """Update the state of the system with a new state.
 
         Args:

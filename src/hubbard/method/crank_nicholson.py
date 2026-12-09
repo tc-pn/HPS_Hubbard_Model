@@ -5,7 +5,9 @@ from hubbard.state import SchrodingerState
 
 
 class CrankNicholson:
-    def __call__(self, state: SchrodingerState, hamiltonian: NDArray[np.complex128], dt: float) -> SchrodingerState:
+    def __call__(
+        self, state: SchrodingerState, hamiltonian: NDArray[np.complex128], dt: float
+    ) -> SchrodingerState:
         """Perform a single Crank-Nicholson time step.
 
         Args:
@@ -16,7 +18,7 @@ class CrankNicholson:
         Returns:
             SchrodingerState: The updated state of the system after the time step.
         """
-        identity = np.eye(hamiltonian.shape[0])
+        identity = np.eye(hamiltonian.shape[0], dtype=np.complex128)
         A = identity + 0.5j * dt * hamiltonian
         B = identity - 0.5j * dt * hamiltonian
 

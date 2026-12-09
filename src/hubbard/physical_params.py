@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from hubbard.validators import validate_parameters
+from hubbard.validation.state import validate_parameters
 
 
 @dataclass(frozen=True)
